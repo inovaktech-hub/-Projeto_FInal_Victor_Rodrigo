@@ -1,0 +1,60 @@
+.header {
+  // Sobre a foto do hero o wordmark é sempre claro, em qualquer tema
+  app-brand-logo {
+    color: #f5f5f5;
+  }
+
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  background: rgba(8, 8, 10, 0.92);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  &__inner {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__nav {
+    display: none;
+    align-items: center;
+    gap: 32px;
+
+    @media (min-width: 768px) {
+      display: flex;
+    }
+  }
+
+  &__link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__signin {
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--muted-foreground);
+    }
+  }
+}

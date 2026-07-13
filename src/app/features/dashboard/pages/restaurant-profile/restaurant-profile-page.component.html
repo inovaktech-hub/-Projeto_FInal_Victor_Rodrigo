@@ -1,0 +1,347 @@
+@if (restaurant(); as place) {
+  <main class="place">
+    <!-- Banner de pedido confirmado -->
+    @if (lastOrder(); as order) {
+      <div class="place__order-banner">
+        <lucide-icon [img]="icons.CheckCircle2" [size]="16" />
+        <span>
+          Pedido confirmado às {{ order.placedAt }}: {{ order.quantity }}×
+          {{ order.dish }} · {{ order.price }}
+        </span>
+        <button type="button" (click)="dismissOrderBanner()" aria-label="Fechar aviso">
+          <lucide-icon [img]="icons.X" [size]="14" />
+        </button>
+      </div>
+    }
+
+    <!-- Capa -->
+    <div class="place__cover">
+      <img [src]="place.cover" [alt]="place.name" />
+      <div class="place__cover-fade"></div>
+
+      <a routerLink="/app/explorar" class="place__back" aria-label="Voltar">
+        <lucide-icon [img]="icons.ArrowLeft" [size]="18" color="white" />
+      </a>
+
+      @if (place.topMatch) {
+        <span class="place__badge">
+          <lucide-icon [img]="icons.BadgeCheck" [size]="13" />
+          Top Match do Chef AI
+        </span>
+      }
+
+      <div class="place__cover-info">
+        <p class="place__cuisine">{{ place.cuisine }}</p>
+        <h1 class="place__name">{{ place.name }}</h1>
+        <div class="place__quick">
+          <span>
+            <lucide-icon [img]="icons.Star" [size]="13" class="place__accent" />
+            {{ place.rating }} ({{ place.reviewCount }} avaliações)
+          </span>
+          <span>
+            <lucide-icon [img]="icons.MapPin" [size]="13" class="place__accent" />
+            {{ place.neighborhood }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="place__body">
+      <!-- Sobre -->
+      <section class="place__section">
+        <p class="place__about text-muted">{{ place.about }}</p>
+
+        <div class="place__tags">
+          @for (tag of place.tags; track tag) {
+            <span class="place__tag">{{ tag }}</span>
+          }
+        </div>
+
+        <div class="place__facts">
+          <div class="place__fact">
+            <lucide-icon [img]="icons.MapPin" [size]="14" class="place__accent" />
+            <span>{{ place.address }}</span>
+          </div>
+          <div class="place__fact">
+            <lucide-icon [img]="icons.Clock" [size]="14" class="place__accent" />
+            <span>{{ place.hours }}</span>
+          </div>
+          <div class="place__fact">
+            <lucide-icon [img]="icons.Wallet" [size]="14" class="place__accent" />
+            <span>{{ place.priceRange }}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cardápio: pedir ou marcar date -->
+      <section class="place__section">
+        <h2 class="place__section-title">Cardápio</h2>
+        <p class="place__section-hint text-muted">
+          Peça o prato pelo app ou convide alguém para provar com você.
+        </p>
+
+        <div class="place__menu">
+          @for (item of place.menu; track item.name) {
+            <article class="dish">
+              <img [src]="item.image" [alt]="item.name" class="dish__image" />
+              <div class="dish__body">
+                <div class="dish__head">
+                  <h3>{{ item.name }}</h3>
+                  <span class="dish__match">{{ item.match }}%</span>
+                </div>
+                <p class="dish__desc text-muted">{{ item.description }}</p>
+                <div class="dish__foot">
+                  <span class="dish__price">{{ item.price }}</span>
+                  <div class="dish__actions">
+                    <button type="button" class="dish__order" (click)="startOrder(item)">
+                      <lucide-icon [img]="icons.ShoppingBag" [size]="14" />
+                      Pedir
+                    </button>
+                    <button type="button" class="dish__book" (click)="startBooking(item)">
+                      <lucide-icon [img]="icons.CalendarHeart" [size]="14" />
+                      Marcar date
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ══ Modal: marcar date ══ -->
+  @if (bookingOpen()) {
+    <div class="booking-backdrop" (click)="closeBooking()">
+      <div class="booking" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+        <header class="booking__head">
+          <div>
+            <p class="booking__eyebrow text-muted">{{ place.name }}</p>
+            <h2>Marcar encontro</h2>
+          </div>
+          <button type="button" class="booking__close" (click)="closeBooking()" aria-label="Fechar">
+            <lucide-icon [img]="icons.X" [size]="15" />
+          </button>
+        </header>
+
+        <div class="booking__body">
+          @if (selectedDish(); as dish) {
+            <div class="booking__dish">
+              <img [src]="dish.image" [alt]="dish.name" />
+              <div>
+                <span class="booking__dish-name">{{ dish.name }}</span>
+                <span class="booking__dish-price">{{ dish.price }}</span>
+              </div>
+            </div>
+          }
+
+          <!-- Convidar / retirar pessoas -->
+          <div class="booking__field">
+            <label>Quem vai com você</label>
+
+            @if (guests().length > 0) {
+              <div class="booking__guests">
+                @for (guest of guests(); track guest.id) {
+                  <span class="booking__guest">
+                    <img [src]="guest.avatar" [alt]="guest.name" />
+                    {{ guest.name.split(' ')[0] }}
+                    <button type="button" (click)="remove(guest.id)" [attr.aria-label]="'Retirar ' + guest.name">
+                      <lucide-icon [img]="icons.X" [size]="11" />
+                    </button>
+                  </span>
+                }
+              </div>
+            } @else {
+              @if (dateType() === 'Date às Cegas') {
+                <p class="booking__no-guests booking__no-guests--blind">
+                  🎭 Sem convidados: o Juntô sorteia um par surpresa compatível para você.
+                </p>
+              } @else {
+                <p class="booking__no-guests text-muted">Ninguém convidado ainda.</p>
+              }
+            }
+
+            <div class="booking__people">
+              @for (person of candidates; track person.id) {
+                <div class="booking__person" [class.booking__person--active]="isInvited(person.id)">
+                  <img [src]="person.avatar" [alt]="person.name" />
+                  <span class="booking__person-name">{{ person.name }}</span>
+                  <span class="booking__person-pct">{{ person.affinity }}%</span>
+
+                  @if (isInvited(person.id)) {
+                    <button type="button" class="booking__action booking__action--remove" (click)="remove(person.id)">
+                      <lucide-icon [img]="icons.UserMinus" [size]="13" />
+                      Retirar
+                    </button>
+                  } @else {
+                    <button type="button" class="booking__action" (click)="invite(person.id)">
+                      <lucide-icon [img]="icons.UserPlus" [size]="13" />
+                      Convidar
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="booking__field">
+            <label for="when">Quando</label>
+            <select id="when" [ngModel]="when()" (ngModelChange)="when.set($event)">
+              @for (option of whenOptions; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="booking__field">
+            <label>Tipo de encontro</label>
+            <div class="booking__types">
+              <button
+                type="button"
+                class="booking__type"
+                [class.booking__type--active]="dateType() === 'Encontro'"
+                (click)="dateType.set('Encontro')"
+              >
+                Encontro
+              </button>
+              <button
+                type="button"
+                class="booking__type"
+                [class.booking__type--active]="dateType() === 'Date às Cegas'"
+                (click)="dateType.set('Date às Cegas')"
+              >
+                Date às Cegas
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="booking__confirm"
+            [disabled]="!canConfirm()"
+            (click)="confirmBooking()"
+          >
+            @if (guests().length === 0 && dateType() === 'Date às Cegas') {
+              Confirmar às cegas 🎭
+            } @else if (guests().length <= 1) {
+              Confirmar encontro
+            } @else {
+              Confirmar encontro ({{ guests().length }} convidados)
+            }
+          </button>
+          <p class="booking__note text-muted">
+            Ao confirmar, a conversa com essa pessoa abre na aba Matches.
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ══ Modal: pedir pelo app ══ -->
+  @if (orderOpen()) {
+    <div class="booking-backdrop" (click)="closeOrder()">
+      <div class="booking" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+        <header class="booking__head">
+          <div>
+            <p class="booking__eyebrow text-muted">{{ place.name }}</p>
+            <h2>Pedir pelo Juntô</h2>
+          </div>
+          <button type="button" class="booking__close" (click)="closeOrder()" aria-label="Fechar">
+            <lucide-icon [img]="icons.X" [size]="15" />
+          </button>
+        </header>
+
+        <div class="booking__body">
+          @if (orderDish(); as dish) {
+            <div class="booking__dish">
+              <img [src]="dish.image" [alt]="dish.name" />
+              <div>
+                <span class="booking__dish-name">{{ dish.name }}</span>
+                <span class="booking__dish-price">{{ dish.price }}</span>
+              </div>
+            </div>
+          }
+
+          <div class="booking__field">
+            <label>Quantidade</label>
+            <div class="booking__qty">
+              <button type="button" (click)="changeQuantity(-1)" aria-label="Diminuir">
+                <lucide-icon [img]="icons.Minus" [size]="14" />
+              </button>
+              <span>{{ quantity() }}</span>
+              <button type="button" (click)="changeQuantity(1)" aria-label="Aumentar">
+                <lucide-icon [img]="icons.Plus" [size]="14" />
+              </button>
+            </div>
+          </div>
+
+          <!-- Convidar / retirar pessoas -->
+          <div class="booking__field">
+            <label>Quem vai com você</label>
+
+            @if (guests().length > 0) {
+              <div class="booking__guests">
+                @for (guest of guests(); track guest.id) {
+                  <span class="booking__guest">
+                    <img [src]="guest.avatar" [alt]="guest.name" />
+                    {{ guest.name.split(' ')[0] }}
+                    <button type="button" (click)="remove(guest.id)" [attr.aria-label]="'Retirar ' + guest.name">
+                      <lucide-icon [img]="icons.X" [size]="11" />
+                    </button>
+                  </span>
+                }
+              </div>
+            } @else {
+              @if (dateType() === 'Date às Cegas') {
+                <p class="booking__no-guests booking__no-guests--blind">
+                  🎭 Sem convidados: o Juntô sorteia um par surpresa compatível para você.
+                </p>
+              } @else {
+                <p class="booking__no-guests text-muted">Ninguém convidado ainda.</p>
+              }
+            }
+
+            <div class="booking__people">
+              @for (person of candidates; track person.id) {
+                <div class="booking__person" [class.booking__person--active]="isInvited(person.id)">
+                  <img [src]="person.avatar" [alt]="person.name" />
+                  <span class="booking__person-name">{{ person.name }}</span>
+                  <span class="booking__person-pct">{{ person.affinity }}%</span>
+
+                  @if (isInvited(person.id)) {
+                    <button type="button" class="booking__action booking__action--remove" (click)="remove(person.id)">
+                      <lucide-icon [img]="icons.UserMinus" [size]="13" />
+                      Retirar
+                    </button>
+                  } @else {
+                    <button type="button" class="booking__action" (click)="invite(person.id)">
+                      <lucide-icon [img]="icons.UserPlus" [size]="13" />
+                      Convidar
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <button type="button" class="booking__confirm" (click)="confirmOrder()">
+            @if (guests().length === 0) {
+              Confirmar pedido
+            } @else {
+              Confirmar pedido para {{ guests().length + 1 }} pessoas
+            }
+          </button>
+          <p class="booking__note text-muted">
+            O restaurante recebe o pedido na hora e prepara para o seu horário.
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+} @else {
+  <div class="place__missing">
+    <p>Restaurante não encontrado.</p>
+    <a routerLink="/app/explorar">Voltar para o Explorar</a>
+  </div>
+}

@@ -1,0 +1,190 @@
+<main class="matches">
+  @if (threads().length === 0) {
+    <!-- Sem dates marcados, não há com quem conversar -->
+    <div class="matches__empty">
+      <app-empty-state
+        art="assets/art/empty-chats.svg"
+        title="Nenhuma conversa ainda"
+        description="As conversas nascem quando você marca um date. Abra o perfil de um restaurante parceiro e convide alguém para a mesa."
+      >
+        <a routerLink="/app/explorar" class="matches__cta">Explorar restaurantes</a>
+      </app-empty-state>
+    </div>
+  } @else {
+    <!-- Coluna 1: lista de conversas -->
+    <section class="matches__list" [class.matches__list--hidden-mobile]="selectedId()">
+      <header class="matches__list-head">
+        <h1>Matches</h1>
+        <span class="matches__count">{{ threads().length }}</span>
+      </header>
+
+      <!-- Quem você deu match: fotos no canto -->
+      <div class="matches__people">
+        @for (person of matches; track person.id) {
+          <button
+            type="button"
+            class="matches__person"
+            (click)="openByPerson(person)"
+            [title]="'Por que você deu match com ' + person.name"
+          >
+            <span class="matches__person-ring">
+              <img [src]="person.avatar" [alt]="person.name" />
+            </span>
+            <span class="matches__person-name">{{ person.name.split(' ')[0] }}</span>
+            <span class="matches__person-pct">{{ person.affinity }}%</span>
+          </button>
+        }
+      </div>
+
+      <p class="matches__section-label text-muted">Conversas</p>
+
+      @for (thread of threads(); track thread.id) {
+        <button
+          type="button"
+          class="matches__item"
+          [class.matches__item--active]="selected()?.id === thread.id"
+          (click)="open(thread.id)"
+        >
+          <img [src]="thread.personAvatar" [alt]="thread.personName" class="matches__avatar" />
+          <div class="matches__item-body">
+            <div class="matches__item-top">
+              <span class="matches__name">{{ thread.personName }}</span>
+              <span
+                class="matches__badge"
+                [class.matches__badge--blind]="thread.dateType === 'Date às Cegas'"
+              >
+                {{ thread.dateType }}
+              </span>
+            </div>
+            <p class="matches__preview text-muted">{{ lastMessageOf(thread.id) }}</p>
+            <p class="matches__when">{{ thread.when }} · {{ thread.restaurantName }}</p>
+          </div>
+        </button>
+      }
+    </section>
+
+    <!-- Coluna 2: conversa aberta -->
+    @if (selected(); as chat) {
+      <section class="chat" [class.chat--hidden-mobile]="!selectedId()">
+        <header class="chat__head">
+          <button type="button" class="chat__back" (click)="back()" aria-label="Voltar">
+            <lucide-icon [img]="icons.ArrowLeft" [size]="18" />
+          </button>
+
+          <img [src]="chat.personAvatar" [alt]="chat.personName" class="chat__avatar" />
+
+          <div class="chat__who">
+            <span class="chat__name">{{ chat.personName }}</span>
+            <span class="chat__status text-muted">Online agora</span>
+          </div>
+
+          <button
+            type="button"
+            class="chat__cancel"
+            (click)="cancelDate(chat.id)"
+            title="Desmarcar encontro"
+          >
+            <lucide-icon [img]="icons.Trash2" [size]="15" />
+          </button>
+        </header>
+
+        <!-- Cartão do encontro combinado, fixo no topo da conversa -->
+        <div class="chat__date-card">
+          <div class="chat__date-line">
+            <lucide-icon [img]="icons.Utensils" [size]="12" class="chat__accent" />
+            <span>{{ chat.dish }}</span>
+          </div>
+          <div class="chat__date-line">
+            <lucide-icon [img]="icons.MapPin" [size]="12" class="chat__accent" />
+            <a [routerLink]="['/app/restaurante', chat.restaurantId]">{{ chat.restaurantName }}</a>
+          </div>
+          <div class="chat__date-line">
+            <lucide-icon [img]="icons.Clock" [size]="12" class="chat__accent" />
+            <span>{{ chat.when }}</span>
+          </div>
+        </div>
+
+        <div class="chat__messages">
+          @for (message of chat.messages; track message.id) {
+            <div class="chat__bubble" [class.chat__bubble--mine]="message.author === 'me'">
+              <p>{{ message.text }}</p>
+              <span class="chat__time">{{ message.time }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="chat__composer">
+          <input
+            type="text"
+            [ngModel]="draft()"
+            (ngModelChange)="draft.set($event)"
+            (keyup.enter)="send()"
+            placeholder="Escreva uma mensagem…"
+            aria-label="Mensagem"
+          />
+          <button type="button" class="chat__send" (click)="send()" aria-label="Enviar">
+            <lucide-icon [img]="icons.Send" [size]="16" color="white" />
+          </button>
+        </div>
+      </section>
+    }
+  }
+</main>
+
+<!-- ══ Por que vocês deram match ══ -->
+@if (selectedMatch(); as person) {
+  <div class="why-backdrop" (click)="closeMatchCard()">
+    <div class="why" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <!-- Os dois lados da mesa -->
+      <div class="why__pair">
+        <span class="why__me">{{ user()?.initials ?? 'EU' }}</span>
+        <span class="why__heart">💘</span>
+        <img [src]="person.avatar" [alt]="person.name" class="why__them" />
+      </div>
+
+      <h2 class="why__title">Você e {{ person.name.split(' ')[0] }} deram match!</h2>
+      <p class="why__reason text-muted">
+        Vocês dois curtiram o mesmo prato no swipe — {{ person.affinity }}% de afinidade de paladar.
+      </p>
+
+      <!-- O prato em comum -->
+      @if (sharedDishOf(person); as dish) {
+        <div class="why__dish">
+          <img [src]="dish.image" [alt]="dish.dish" />
+          <div class="why__dish-info">
+            <span class="why__dish-label">PRATO EM COMUM</span>
+            <span class="why__dish-name">{{ dish.dish }}</span>
+            <span class="why__dish-place text-muted">{{ dish.restaurant }} · {{ dish.neighborhood }}</span>
+          </div>
+          <span class="why__dish-price">{{ dish.price }}</span>
+        </div>
+      } @else {
+        <div class="why__dish why__dish--simple">
+          <div class="why__dish-info">
+            <span class="why__dish-label">PRATO EM COMUM</span>
+            <span class="why__dish-name">{{ person.favoriteDish }}</span>
+          </div>
+        </div>
+      }
+
+      <div class="why__actions">
+        @if (hasThread(person)) {
+          <button type="button" class="why__primary" (click)="openThreadOf(person)">
+            Abrir conversa
+          </button>
+        } @else {
+          @if (sharedDishOf(person); as dish) {
+            <a
+              [routerLink]="['/app/restaurante', dish.restaurantId]"
+              class="why__primary"
+              (click)="closeMatchCard()"
+            >
+              Marcar um date
+            </a>
+          }
+        }
+        <button type="button" class="why__secondary" (click)="closeMatchCard()">Fechar</button>
+      </div>
+    </div>
+  </div>
+}

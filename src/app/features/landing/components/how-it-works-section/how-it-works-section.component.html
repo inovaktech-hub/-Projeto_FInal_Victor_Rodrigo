@@ -1,0 +1,21 @@
+<section id="como-funciona" class="how">
+  <div class="how__inner">
+    <app-section-heading label="Simples assim" title="Como Funciona o Juntô?" />
+
+    <div class="how__grid">
+      <div class="how__connector"></div>
+
+      @for (step of steps; track step.step) {
+        <article class="how__card">
+          <div class="how__card-head">
+            <span class="how__emoji">{{ step.emoji }}</span>
+            <span class="how__step-label">Etapa {{ step.step }}</span>
+          </div>
+          <h3 class="how__card-title">{{ step.title }}</h3>
+          <p class="how__card-desc text-muted">{{ step.desc }}</p>
+          <div class="how__watermark">{{ step.step }}</div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

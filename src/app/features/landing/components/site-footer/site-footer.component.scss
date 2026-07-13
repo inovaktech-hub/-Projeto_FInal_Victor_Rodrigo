@@ -1,0 +1,117 @@
+.footer {
+  border-top: 1px solid var(--border);
+
+  &__inner {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__tagline {
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  &__socials {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  &__social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  &__col-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__link {
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+
+  &__bottom {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+    }
+  }
+
+  &__copy {
+    font-size: 12px;
+  }
+
+  &__stores {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__store-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 12px;
+    padding: 10px 16px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    transition: background 0.2s;
+
+    &:hover {
+      background: var(--card);
+    }
+  }
+
+  &__store-text {
+    text-align: left;
+  }
+
+  &__store-sub {
+    font-size: 9px;
+  }
+
+  &__store-name {
+    font-size: 12px;
+    font-weight: 700;
+  }
+}

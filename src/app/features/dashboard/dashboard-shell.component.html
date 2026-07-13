@@ -1,0 +1,16 @@
+<div class="shell">
+  <app-sidebar-nav
+    [chefAiActive]="showChefAi()"
+    [initials]="user()?.initials ?? ''"
+    (chefAiToggled)="toggleChefAi()"
+    (loggedOut)="logout()"
+  />
+
+  <div class="shell__content">
+    <router-outlet />
+  </div>
+
+  @if (showChefAi()) {
+    <app-chef-ai-panel (closed)="showChefAi.set(false)" />
+  }
+</div>

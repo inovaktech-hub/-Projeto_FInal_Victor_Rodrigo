@@ -1,0 +1,192 @@
+:host {
+  display: contents;
+}
+
+.settings {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 24px 64px;
+  max-width: 46rem;
+  margin: 0 auto;
+  width: 100%;
+
+  &__head {
+    margin-bottom: 28px;
+
+    h1 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+
+    p {
+      font-size: 13.5px;
+      margin-top: 4px;
+    }
+  }
+
+  &__card {
+    padding: 22px;
+    border-radius: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  &__card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__card-title {
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  &__card-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    margin-top: 6px;
+  }
+
+  &__accent {
+    color: var(--orange);
+  }
+
+  // ── Seletor de tema ──
+  &__themes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  // ── Conta ──
+  &__account {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  &__initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--gradient-brand);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+  }
+
+  &__name {
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  &__email {
+    font-size: 12.5px;
+  }
+
+  &__logout {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    border-radius: 12px;
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+  }
+
+  // ── Privacidade ──
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+
+    a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--orange);
+      text-decoration: none;
+      width: fit-content;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__danger {
+    color: var(--coral) !important;
+  }
+}
+
+.theme-option {
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  transition: all 0.2s;
+
+  &--active {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255, 92, 53, 0.12);
+  }
+
+  // Miniatura da interface em cada tema
+  &__preview {
+    height: 68px;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+    border: 1px solid var(--border);
+
+    &--dark {
+      background: #0a0a0b;
+    }
+
+    &--light {
+      background: #fdfbf9;
+    }
+  }
+
+  &__bar {
+    height: 7px;
+    border-radius: 4px;
+    background: var(--gradient-brand);
+    width: 70%;
+
+    &--short {
+      width: 42%;
+      opacity: 0.4;
+    }
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+}

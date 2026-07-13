@@ -1,0 +1,66 @@
+<div class="chef-ai">
+  <!-- Cabeçalho -->
+  <div class="chef-ai__header">
+    <div class="chef-ai__avatar">
+      <lucide-icon [img]="icons.ChefHat" [size]="15" color="white" />
+    </div>
+    <div>
+      <div class="chef-ai__name">Chef AI</div>
+      <div class="chef-ai__status">
+        <div class="chef-ai__status-dot"></div>
+        <span class="text-muted">{{ thinking() ? 'Digitando…' : 'Online agora' }}</span>
+      </div>
+    </div>
+    <button type="button" class="chef-ai__close" (click)="closed.emit()" aria-label="Fechar Chef AI">
+      <lucide-icon [img]="icons.X" [size]="14" />
+    </button>
+  </div>
+
+  <!-- Conversa -->
+  <div class="chef-ai__messages" #scrollArea>
+    @for (message of messages(); track message.id) {
+      <div class="chef-ai__bubble" [class.chef-ai__bubble--mine]="message.author === 'user'">
+        <p>{{ message.text }}</p>
+
+        @if (message.suggestionId; as suggestionId) {
+          <button type="button" class="chef-ai__suggestion" (click)="openSuggestion(suggestionId)">
+            Abrir {{ message.suggestionName }}
+            <lucide-icon [img]="icons.ArrowRight" [size]="13" />
+          </button>
+        }
+
+        <span class="chef-ai__time">{{ message.time }}</span>
+      </div>
+    }
+
+    @if (thinking()) {
+      <div class="chef-ai__bubble chef-ai__typing">
+        <span></span><span></span><span></span>
+      </div>
+    }
+  </div>
+
+  <!-- Sugestões rápidas (somem depois da primeira pergunta) -->
+  @if (messages().length <= 1) {
+    <div class="chef-ai__prompts">
+      @for (prompt of quickPrompts; track prompt) {
+        <button type="button" class="chef-ai__prompt" (click)="ask(prompt)">{{ prompt }}</button>
+      }
+    </div>
+  }
+
+  <!-- Campo de mensagem -->
+  <div class="chef-ai__composer">
+    <input
+      type="text"
+      [value]="draft()"
+      (input)="onInput($event)"
+      (keyup.enter)="send()"
+      placeholder="Pergunte ao Chef…"
+      aria-label="Mensagem para o Chef AI"
+    />
+    <button type="button" class="chef-ai__send" (click)="send()" [disabled]="thinking()" aria-label="Enviar">
+      <lucide-icon [img]="icons.Send" [size]="14" color="white" />
+    </button>
+  </div>
+</div>

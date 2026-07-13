@@ -1,0 +1,8 @@
+<div class="empty">
+  <img [src]="art" alt="" class="empty__art" />
+  <h3 class="empty__title">{{ title }}</h3>
+  @if (description) {
+    <p class="empty__desc text-muted">{{ description }}</p>
+  }
+  <ng-content />
+</div>

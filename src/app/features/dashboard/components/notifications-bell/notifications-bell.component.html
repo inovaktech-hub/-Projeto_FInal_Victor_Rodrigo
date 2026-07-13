@@ -1,0 +1,32 @@
+<div class="bell">
+  <button type="button" class="bell__button" (click)="toggle()" aria-label="Notificações">
+    <lucide-icon [img]="bellIcon" [size]="16" class="text-muted" />
+    @if (unread() > 0) {
+      <span class="bell__badge">{{ unread() }}</span>
+    }
+  </button>
+
+  @if (open()) {
+    <!-- Clique fora fecha -->
+    <div class="bell__backdrop" (click)="close()"></div>
+
+    <div class="bell__panel">
+      <header class="bell__head">Notificações</header>
+
+      <div class="bell__list">
+        @for (item of notifications(); track item.id) {
+          <div class="bell__item">
+            <span class="bell__emoji">{{ item.emoji }}</span>
+            <div>
+              <div class="bell__title">{{ item.title }}</div>
+              <p class="bell__detail text-muted">{{ item.detail }}</p>
+              <span class="bell__time text-muted">{{ item.time }}</span>
+            </div>
+          </div>
+        } @empty {
+          <p class="bell__none text-muted">Nenhuma notificação por aqui.</p>
+        }
+      </div>
+    </div>
+  }
+</div>

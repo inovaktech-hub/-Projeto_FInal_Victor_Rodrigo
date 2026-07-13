@@ -1,0 +1,21 @@
+<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nenhuma conversa ainda">
+  <defs>
+    <linearGradient id="art-warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF5C35" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FF3B52" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Mesa -->
+  <ellipse cx="100" cy="118" rx="72" ry="16" fill="url(#art-warm)" opacity="0.10"/>
+
+  <!-- Dois pratos vazios, um de frente para o outro -->
+  <circle cx="66" cy="96" r="26" fill="none" stroke="url(#art-warm)" stroke-width="2.4" opacity="0.55"/>
+  <circle cx="66" cy="96" r="15" fill="none" stroke="url(#art-warm)" stroke-width="1.4" opacity="0.35"/>
+  <circle cx="134" cy="96" r="26" fill="none" stroke="url(#art-warm)" stroke-width="2.4" stroke-dasharray="5 6" opacity="0.45"/>
+
+  <!-- Balão de conversa saindo do prato ocupado -->
+  <path d="M78 46h44a10 10 0 0 1 10 10v16a10 10 0 0 1-10 10H98l-11 10v-10h-9a10 10 0 0 1-10-10V56a10 10 0 0 1 10-10Z" fill="url(#art-warm)" opacity="0.16"/>
+  <path d="M78 46h44a10 10 0 0 1 10 10v16a10 10 0 0 1-10 10H98l-11 10v-10h-9a10 10 0 0 1-10-10V56a10 10 0 0 1 10-10Z" fill="none" stroke="url(#art-warm)" stroke-width="1.8" opacity="0.6"/>
+  <path d="M100 74.5c-5.4-3.7-8.4-6.7-8.4-10a4.5 4.5 0 0 1 8.4-2.4 4.5 4.5 0 0 1 8.4 2.4c0 3.3-3 6.3-8.4 10Z" fill="url(#art-warm)"/>
+</svg>

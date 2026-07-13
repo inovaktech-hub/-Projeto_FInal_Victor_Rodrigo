@@ -1,0 +1,82 @@
+<main class="explore">
+  <header class="explore__head">
+    <div>
+      <p class="explore__eyebrow text-muted">Salvador · Bahia</p>
+      <h1>Explorar restaurantes</h1>
+    </div>
+  </header>
+
+  <!-- Busca -->
+  <div class="explore__search">
+    <lucide-icon [img]="icons.Search" [size]="16" class="text-muted" />
+    <input
+      type="text"
+      [ngModel]="query()"
+      (ngModelChange)="query.set($event)"
+      placeholder="Buscar por nome, bairro ou cozinha…"
+      aria-label="Buscar restaurantes"
+    />
+  </div>
+
+  <!-- Filtros por tag -->
+  <div class="explore__tags">
+    @for (tag of tags; track tag) {
+      <button
+        type="button"
+        class="explore__tag"
+        [class.explore__tag--active]="activeTag() === tag"
+        (click)="activeTag.set(tag)"
+      >
+        {{ tag }}
+      </button>
+    }
+  </div>
+
+  <!-- Grade de parceiros -->
+  @if (filtered().length === 0) {
+    <p class="explore__none text-muted">Nenhum parceiro encontrado com esse filtro.</p>
+  } @else {
+    <div class="explore__grid">
+      @for (place of filtered(); track place.id) {
+        <a [routerLink]="['/app/restaurante', place.id]" class="spot">
+          <div class="spot__cover">
+            <img [src]="place.cover" [alt]="place.name" loading="lazy" />
+            @if (place.topMatch) {
+              <span class="spot__badge">
+                <lucide-icon [img]="icons.BadgeCheck" [size]="12" />
+                Top Match
+              </span>
+            }
+            <span class="spot__rating">
+              <lucide-icon [img]="icons.Star" [size]="11" />
+              {{ place.rating }}
+            </span>
+          </div>
+
+          <div class="spot__body">
+            <h2 class="spot__name">{{ place.name }}</h2>
+            <div class="spot__line text-muted">
+              <lucide-icon [img]="icons.Utensils" [size]="12" class="spot__accent" />
+              <span>{{ place.cuisine }}</span>
+            </div>
+            <div class="spot__line text-muted">
+              <lucide-icon [img]="icons.MapPin" [size]="12" class="spot__accent" />
+              <span>{{ place.neighborhood }} · {{ place.priceRange }}</span>
+            </div>
+
+            <div class="spot__tags">
+              @for (tag of place.tags; track tag) {
+                <span class="spot__chip">{{ tag }}</span>
+              }
+            </div>
+
+            <span class="spot__open">
+              Ver perfil, pedir ou marcar date
+              <lucide-icon [img]="icons.ChevronRight" [size]="14" />
+            </span>
+          </div>
+        </a>
+      }
+    </div>
+  }
+</main>

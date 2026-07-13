@@ -1,0 +1,51 @@
+<!-- Sidebar (desktop) -->
+<aside class="sidebar">
+  <a routerLink="/app/descobrir" aria-label="Início">
+    <app-brand-logo size="icon" />
+  </a>
+
+  <nav class="sidebar__nav">
+    @for (item of navItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="sidebar__item--active"
+        class="sidebar__item"
+        [title]="item.label"
+      >
+        <lucide-icon [img]="item.icon" [size]="20" />
+        <span>{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <button
+    type="button"
+    class="sidebar__chef-ai"
+    [class.sidebar__chef-ai--active]="chefAiActive"
+    (click)="chefAiToggled.emit()"
+    title="Chef AI"
+  >
+    <lucide-icon [img]="sparklesIcon" [size]="18" />
+  </button>
+
+  <!-- Avatar por iniciais: nenhum perfil de terceiro é assumido -->
+  <div class="sidebar__me" [title]="'Conectado como ' + initials">{{ initials }}</div>
+
+  <button type="button" class="sidebar__logout" (click)="loggedOut.emit()" title="Sair">
+    <lucide-icon [img]="logOutIcon" [size]="16" />
+  </button>
+</aside>
+
+<!-- Bottom nav (mobile) -->
+<nav class="bottom-nav">
+  @for (item of navItems; track item.route) {
+    <a
+      [routerLink]="item.route"
+      routerLinkActive="bottom-nav__item--active"
+      class="bottom-nav__item"
+    >
+      <lucide-icon [img]="item.icon" [size]="20" />
+      <span>{{ item.label }}</span>
+    </a>
+  }
+</nav>

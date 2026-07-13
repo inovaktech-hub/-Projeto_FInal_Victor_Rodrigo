@@ -1,0 +1,32 @@
+<section id="missao" class="mission">
+  <div class="mission__inner">
+    <div class="mission__grid">
+      <div>
+        <app-section-heading label="Nossa Razão de Ser" title="Missão &amp; Valores" />
+
+        <blockquote class="mission__quote">
+          "Conectar pessoas através do amor pela boa comida, transformando a dúvida do que comer em
+          experiências inesquecíveis."
+        </blockquote>
+
+        <div class="mission__values">
+          @for (value of values; track value.title) {
+            <div class="mission__value">
+              <div class="mission__value-symbol">{{ value.symbol }}</div>
+              <div class="mission__value-title">{{ value.title }}</div>
+              <p class="mission__value-desc text-muted">{{ value.desc }}</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="mission__collage">
+        @for (photo of collagePhotos; track photo.src) {
+          <div class="mission__photo" [class.mission__photo--tall]="photo.tall">
+            <img [src]="photo.src" [alt]="photo.alt" />
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

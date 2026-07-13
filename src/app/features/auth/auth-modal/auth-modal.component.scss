@@ -1,0 +1,285 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(14px);
+  animation: backdrop-in 0.22s ease both;
+}
+
+.modal {
+  width: 100%;
+  max-width: 28rem;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 92, 53, 0.08) inset;
+  animation: modal-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+
+  &__header {
+    padding: 28px 32px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  &__header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  &__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: var(--muted-foreground);
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  &__subtitle {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  &__form {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      border-radius: 16px;
+      padding: 12px 16px;
+      outline: none;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--foreground);
+      transition: border-color 0.2s, box-shadow 0.2s;
+
+      &:focus {
+        border-color: var(--orange);
+        box-shadow: 0 0 0 3px rgba(255, 92, 53, 0.14);
+      }
+
+      &::placeholder {
+        color: var(--muted-foreground);
+      }
+    }
+  }
+
+  &__password-wrap {
+    position: relative;
+
+    input {
+      padding-right: 48px;
+    }
+  }
+
+  &__toggle-pw {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__check-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 13px;
+
+    &--top {
+      align-items: flex-start;
+
+      app-juntoo-checkbox {
+        margin-top: 2px;
+      }
+    }
+  }
+
+  &__forgot {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--orange);
+    text-decoration: none;
+  }
+
+  &__terms {
+    font-size: 12.5px;
+    line-height: 1.55;
+
+    a {
+      color: var(--orange);
+    }
+  }
+
+  &__submit {
+    width: 100%;
+    border-radius: 16px;
+    padding: 16px 0;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    background: var(--secondary);
+    color: var(--muted-foreground);
+    cursor: not-allowed;
+    transition: all 0.2s;
+
+    &--enabled {
+      background: var(--gradient-brand);
+      color: #fff;
+      box-shadow: 0 0 28px rgba(255, 92, 53, 0.38);
+      cursor: pointer;
+
+      &:hover {
+        transform: scale(1.02);
+      }
+      &:active {
+        transform: scale(0.97);
+      }
+    }
+  }
+
+  &__signup {
+    text-align: center;
+    font-size: 13px;
+  }
+
+  &__signup-link {
+    color: var(--orange);
+    font-weight: 800;
+    text-decoration: none;
+  }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+// ── Abas Entrar / Cadastrar-se ──
+.modal {
+  &__tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--secondary);
+    margin-bottom: 20px;
+  }
+
+  &__tab {
+    flex: 1;
+    padding: 9px 0;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted-foreground);
+    transition: all 0.2s;
+
+    &--active {
+      background: var(--card);
+      color: var(--foreground);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+  }
+
+  // ── Bloco de consentimento LGPD ──
+  &__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(255, 92, 53, 0.05);
+    border: 1px solid rgba(255, 92, 53, 0.18);
+
+    app-juntoo-checkbox {
+      margin-top: 2px;
+    }
+  }
+
+  &__consent-text {
+    font-size: 12px;
+    line-height: 1.6;
+
+    a {
+      color: var(--orange);
+      text-decoration: underline;
+    }
+
+    strong {
+      color: var(--foreground);
+      font-weight: 700;
+    }
+  }
+
+  &__hint {
+    font-size: 11.5px;
+    text-align: center;
+    margin-top: -8px;
+  }
+
+  &__switch {
+    text-align: center;
+    font-size: 13px;
+  }
+
+  &__switch-link {
+    color: var(--orange);
+    font-weight: 800;
+    font-size: 13px;
+  }
+}

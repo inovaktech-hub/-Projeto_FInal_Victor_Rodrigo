@@ -1,0 +1,20 @@
+<app-site-header (loginRequested)="openAuth('login')" (signUpRequested)="openAuth('signup')" />
+
+<main>
+  <app-hero-section (signUpRequested)="openAuth('signup')" />
+  <app-dish-carousel (signUpRequested)="openAuth('signup')" />
+  <app-how-it-works-section />
+  <app-mission-section />
+  <app-reviews-section />
+  <app-cta-banner (signUpRequested)="openAuth('signup')" />
+</main>
+
+<app-site-footer />
+
+@if (authOpen()) {
+  <app-auth-modal
+    [startMode]="initialMode()"
+    (closed)="closeAuth()"
+    (authenticated)="onAuthenticated()"
+  />
+}

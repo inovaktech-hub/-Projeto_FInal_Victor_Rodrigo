@@ -1,0 +1,298 @@
+/* O host precisa esticar dentro do layout da página Descobrir */
+:host {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.deck {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+
+  &__stage {
+    position: relative;
+    width: min(360px, 100%);
+    height: 520px;
+    max-height: calc(100vh - 220px);
+    min-height: 380px;
+  }
+
+  &__ghost {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transform: scale(0.93) translateY(14px);
+    opacity: 0.5;
+  }
+
+  &__card {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #111;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    animation: card-enter 0.45s ease both;
+    transition: transform 0.45s ease, opacity 0.45s ease;
+    cursor: grab;
+    touch-action: pan-y; // permite scroll vertical, captura o horizontal
+    user-select: none;
+
+    // Enquanto arrasta, o card segue o ponteiro sem transição
+    &--dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &--like {
+      transform: translateX(140px) rotate(12deg);
+    }
+    &--pass {
+      transform: translateX(-140px) rotate(-12deg);
+    }
+  }
+
+  &__card-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.3) 50%, transparent 100%);
+  }
+
+  &__stamp {
+    position: absolute;
+    top: 24px;
+    border-radius: 12px;
+    padding: 8px 16px;
+    border: 2px solid;
+    font-size: 16px;
+    font-weight: 900;
+    animation: stamp-in 0.2s ease both;
+
+    &--like {
+      left: 24px;
+      border-color: #22c55e;
+      color: #22c55e;
+    }
+    &--pass {
+      right: 24px;
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+  }
+
+  &__match {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    border-radius: 9999px;
+    padding: 6px 12px;
+    background: var(--orange);
+    font-size: 12px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 0 16px rgba(255, 92, 53, 0.5);
+  }
+
+  &__info {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 20px;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  &__tag {
+    border-radius: 9999px;
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    font-size: 10px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  &__dish {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+
+  &--empty {
+    align-items: center;
+  }
+
+  &__restart {
+    margin-top: 16px;
+    border-radius: 9999px;
+    padding: 10px 24px;
+    background: var(--gradient-brand);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  &__restaurant {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    padding: 0;
+    border-radius: 8px;
+    transition: opacity 0.2s;
+
+    span {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(255, 255, 255, 0.25);
+    }
+
+    &:hover span {
+      color: #fff;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  &__pin {
+    color: var(--orange);
+  }
+
+  &__price {
+    font-size: 13px;
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  &__star {
+    color: #ffd700;
+  }
+}
+
+.deck-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding-bottom: 28px;
+  flex-shrink: 0;
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: transform 0.15s ease;
+
+    &:hover { transform: scale(1.08); }
+    &:active { transform: scale(0.92); }
+
+    &--pass,
+    &--save {
+      width: 58px;
+      height: 58px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    &--pass {
+      color: var(--coral);
+    }
+
+    &--like {
+      width: 70px;
+      height: 70px;
+      background: var(--gradient-brand);
+      box-shadow: 0 0 30px rgba(255, 92, 53, 0.5);
+    }
+  }
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes stamp-in {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+// Preenche o SVG da estrela de avaliação em dourado
+:host ::ng-deep .deck__star svg {
+  fill: #ffd700;
+}
+
+// Bookmark ativo + toast de confirmação
+.deck-actions {
+  position: relative;
+
+  &__btn--save {
+    color: var(--muted-foreground);
+  }
+
+  &__btn--saved {
+    color: var(--orange);
+    border-color: var(--orange) !important;
+
+    :host ::ng-deep svg {
+      fill: var(--orange);
+    }
+  }
+
+  &__toast {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 10px;
+    border-radius: 9999px;
+    padding: 8px 16px;
+    background: var(--card);
+    border: 1px solid var(--orange);
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    animation: toast-in 0.2s ease both;
+  }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}

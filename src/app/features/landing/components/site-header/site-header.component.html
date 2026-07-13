@@ -1,0 +1,16 @@
+<header class="header">
+  <div class="header__inner">
+    <app-brand-logo size="md" />
+
+    <nav class="header__nav">
+      @for (link of navLinks; track link.label) {
+        <a [href]="link.href" class="header__link">{{ link.label }}</a>
+      }
+    </nav>
+
+    <div class="header__actions">
+      <button type="button" class="header__signin" (click)="loginRequested.emit()">Entrar</button>
+      <app-orange-button size="sm" (pressed)="signUpRequested.emit()">Cadastrar-se</app-orange-button>
+    </div>
+  </div>
+</header>

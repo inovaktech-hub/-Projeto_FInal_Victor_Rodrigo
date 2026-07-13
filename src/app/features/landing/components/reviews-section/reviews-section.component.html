@@ -1,0 +1,27 @@
+<section id="sobre" class="reviews">
+  <div class="reviews__inner">
+    <app-section-heading label="Experiências Reais" title="Quem já foi, quer voltar" />
+
+    <div class="reviews__grid">
+      @for (review of reviews; track review.name) {
+        <article class="reviews__card">
+          <div class="reviews__stars">
+            @for (star of starsOf(review.stars); track star) {
+              <lucide-icon [img]="starIcon" [size]="13" class="reviews__star" />
+            }
+          </div>
+
+          <p class="reviews__text text-muted">"{{ review.text }}"</p>
+
+          <div class="reviews__author">
+            <img [src]="review.avatar" [alt]="review.name" class="reviews__avatar" />
+            <div>
+              <div class="reviews__name">{{ review.name }}</div>
+              <span class="reviews__tag">{{ review.tag }}</span>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

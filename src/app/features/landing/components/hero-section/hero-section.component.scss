@@ -1,0 +1,454 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 80px;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+
+    &-slide {
+      position: absolute;
+      inset: 0;
+      animation: hero-fade-in 0.9s ease both;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: #111;
+      }
+    }
+
+    &-fade {
+      position: absolute;
+      inset: 0;
+
+      &--side {
+        background: linear-gradient(100deg, rgba(8, 8, 10, 0.97) 28%, rgba(8, 8, 10, 0.65) 65%, rgba(8, 8, 10, 0.2) 100%);
+      }
+      &--bottom {
+        background: linear-gradient(to top, rgba(8, 8, 10, 0.9) 0%, transparent 45%);
+      }
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 10;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 80px 24px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 64px;
+    align-items: center;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 9999px;
+    padding: 6px 16px;
+    margin-bottom: 24px;
+    background: rgba(255, 92, 53, 0.14);
+    border: 1px solid rgba(255, 92, 53, 0.32);
+    animation: rise-in 0.5s ease 0.1s both;
+
+    span {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--orange);
+      letter-spacing: 0.04em;
+    }
+
+    &-icon {
+      color: var(--orange);
+    }
+  }
+
+  &__title {
+    font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    animation: rise-in 0.5s ease 0.2s both;
+
+    &-accent {
+      color: var(--orange);
+    }
+  }
+
+  &__brand {
+    font-size: clamp(4rem, 9vw, 7.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    margin-top: 8px;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 34px rgba(255, 92, 53, 0.35));
+    animation: rise-in 0.5s ease 0.28s both;
+    user-select: none;
+
+    span {
+      // O acento do "ô" ganha um brilho extra
+      text-shadow: 0 0 40px rgba(255, 92, 53, 0.8);
+    }
+  }
+
+  &__brandword {
+    font-size: clamp(3.4rem, 8vw, 6.4rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    margin-top: 10px;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 28px rgba(255, 92, 53, 0.35));
+    animation: rise-in 0.5s ease 0.28s both;
+
+    span {
+      // O "ô" ganha um brilho a mais para reforçar a marca
+      text-shadow: 0 0 34px rgba(255, 92, 53, 0.6);
+    }
+  }
+
+  &__subtitle {
+    color: var(--muted-foreground);
+    margin-top: 16px;
+    font-size: clamp(15px, 1.5vw, 18px);
+    line-height: 1.65;
+    max-width: 520px;
+    animation: rise-in 0.5s ease 0.3s both;
+  }
+
+  &__cta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+    animation: rise-in 0.5s ease 0.42s both;
+
+    &-note {
+      font-size: 13px;
+    }
+  }
+
+  &__stats {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 40px;
+    animation: hero-fade-in 0.6s ease 0.58s both;
+  }
+
+  &__stat-number {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--orange);
+    letter-spacing: -0.02em;
+  }
+
+  &__stat-label {
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  // ── Pilha de cards ──
+  &__deck-wrap {
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    @media (min-width: 1024px) {
+      display: flex;
+    }
+  }
+
+  &__deck {
+    position: relative;
+    width: 340px;
+    height: 500px;
+  }
+
+  &__ghost {
+    position: absolute;
+    width: 300px;
+    height: 430px;
+    border-radius: 24px;
+
+    &--back {
+      top: 36px;
+      left: 52px;
+      background: rgba(255, 92, 53, 0.07);
+      border: 1px solid rgba(255, 92, 53, 0.14);
+      transform: rotate(7deg);
+    }
+    &--front {
+      top: 18px;
+      left: 26px;
+      background: rgba(255, 92, 53, 0.04);
+      border: 1px solid rgba(255, 92, 53, 0.09);
+      transform: rotate(3.5deg);
+    }
+  }
+
+  &__card {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #111;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    animation: card-swap 0.45s ease both;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    transition: transform 0.35s ease;
+
+    &--dragging {
+      transition: none;
+      cursor: grabbing;
+      animation: none;
+    }
+    cursor: grab;
+    touch-action: pan-y; // permite rolar a página, mas captura o arrasto horizontal
+    transition: transform 0.3s ease;
+
+    &--dragging {
+      cursor: grabbing;
+      transition: none; // acompanha o dedo sem atraso
+      animation: none;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, transparent 50%);
+    }
+
+    &-like,
+    &-pass {
+      position: absolute;
+      top: 20px;
+      border-radius: 12px;
+      padding: 6px 12px;
+      border: 2px solid;
+      font-size: 13px;
+      font-weight: 900;
+      animation: stamp-pop 0.15s ease both;
+      pointer-events: none;
+    }
+
+    &-like {
+      left: 20px;
+      border-color: #22c55e;
+      color: #22c55e;
+      transform: rotate(-8deg);
+    }
+
+    &-pass {
+      right: 20px;
+      border-color: var(--coral);
+      color: var(--coral);
+      transform: rotate(8deg);
+    }
+
+    &-info {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px;
+    }
+
+    &-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    &-match {
+      border-radius: 9999px;
+      padding: 4px 12px;
+      background: var(--orange);
+      font-size: 11px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    &-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    &-dish {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    &-place {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+
+      span {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.65);
+      }
+    }
+  }
+
+  &__pin {
+    color: var(--orange);
+  }
+
+  &__drag-hint {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.55);
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  &__mini-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+
+    &--glass {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+    }
+    &--orange {
+      background: var(--orange);
+    }
+  }
+
+  &__arrow {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.1);
+    bottom: -44px;
+
+    &--prev { left: 80px; }
+    &--next { left: 118px; }
+  }
+
+  &__dots {
+    position: absolute;
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    bottom: -48px;
+    left: 0;
+    right: 0;
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.18);
+    transition: all 0.3s;
+
+    &--active {
+      width: 22px;
+      background: var(--orange);
+    }
+  }
+
+  &__scroll-cue {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &__mouse {
+    width: 24px;
+    height: 36px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 4px;
+    animation: bob 1.9s ease-in-out infinite;
+  }
+
+  &__wheel {
+    width: 4px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--orange);
+  }
+}
+
+@keyframes hero-fade-in {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes card-swap {
+  from { opacity: 0; transform: translateY(24px) rotate(-1.5deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+@keyframes stamp-pop {
+  from { opacity: 0; scale: 0.7; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero * {
+    animation: none !important;
+  }
+}

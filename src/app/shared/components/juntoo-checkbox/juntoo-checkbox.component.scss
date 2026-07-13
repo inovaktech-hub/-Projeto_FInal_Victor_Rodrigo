@@ -1,0 +1,17 @@
+.checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+
+  &--checked {
+    background: var(--orange);
+    border: none;
+  }
+}

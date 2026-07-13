@@ -1,0 +1,41 @@
+:host {
+  display: contents;
+}
+
+.discover {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+
+  &__topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  &__eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  &__bell {
+    border-radius: 16px;
+    padding: 10px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+  }
+}
+

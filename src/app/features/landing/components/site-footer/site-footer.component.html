@@ -1,0 +1,47 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div>
+        <app-brand-logo size="sm" />
+        <p class="footer__tagline text-muted">
+          Onde a fome vira conexão e o prato certo leva à pessoa certa.
+        </p>
+        <div class="footer__socials">
+          @for (icon of socialIcons; track $index) {
+            <button type="button" class="footer__social-btn" aria-label="Rede social">
+              <lucide-icon [img]="icon" [size]="14" class="text-muted" />
+            </button>
+          }
+        </div>
+      </div>
+
+      @for (column of linkColumns; track column.title) {
+        <div>
+          <div class="footer__col-title">{{ column.title }}</div>
+          <div class="footer__links">
+            @for (link of column.links; track link) {
+              <a href="#" class="footer__link text-muted">{{ link }}</a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy text-muted">
+        © 2026 Juntô Tecnologia Gastronômica Ltda. Todos os direitos reservados.
+      </p>
+      <div class="footer__stores">
+        @for (store of storeButtons; track store.store) {
+          <button type="button" class="footer__store-btn">
+            <lucide-icon [img]="store.icon" [size]="17" />
+            <div class="footer__store-text">
+              <div class="footer__store-sub text-muted">{{ store.sub }}</div>
+              <div class="footer__store-name">{{ store.store }}</div>
+            </div>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</footer>

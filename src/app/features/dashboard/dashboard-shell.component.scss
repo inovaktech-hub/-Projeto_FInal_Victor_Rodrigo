@@ -1,0 +1,19 @@
+.shell {
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  background: var(--background);
+  position: relative;
+
+  &__content {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    min-width: 0;
+
+    // espaço para a bottom nav no mobile
+    @media (max-width: 1023px) {
+      padding-bottom: 64px;
+    }
+  }
+}

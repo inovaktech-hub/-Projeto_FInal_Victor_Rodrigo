@@ -1,0 +1,539 @@
+:host {
+  display: contents;
+}
+
+.matches {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-width: 0;
+
+  &__empty {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__cta {
+    margin-top: 16px;
+    display: inline-block;
+    border-radius: 9999px;
+    padding: 10px 24px;
+    background: var(--gradient-brand);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  // ── Lista de conversas ──
+  &__list {
+    width: 320px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 8px;
+
+    @media (max-width: 767px) {
+      width: 100%;
+
+      &--hidden-mobile {
+        display: none;
+      }
+    }
+  }
+
+  &__list-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 12px 16px;
+
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  &__count {
+    border-radius: 9999px;
+    padding: 2px 9px;
+    background: rgba(255, 92, 53, 0.14);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--orange);
+  }
+
+  &__item {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    text-align: left;
+    padding: 12px;
+    border-radius: 16px;
+    transition: background 0.2s;
+
+    &:hover {
+      background: var(--secondary);
+    }
+
+    &--active {
+      background: rgba(255, 92, 53, 0.1);
+    }
+  }
+
+  &__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--secondary);
+  }
+
+  &__item-body {
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__item-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__name {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  &__badge {
+    border-radius: 9999px;
+    padding: 2px 6px;
+    background: rgba(255, 92, 53, 0.12);
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--orange);
+
+    &--blind {
+      background: rgba(139, 92, 246, 0.16);
+      color: #8b5cf6;
+    }
+  }
+
+  &__preview {
+    font-size: 12px;
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__when {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--orange);
+    margin-top: 3px;
+  }
+}
+
+// ── Conversa ──
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  @media (max-width: 767px) {
+    &--hidden-mobile {
+      display: none;
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  &__back {
+    color: var(--muted-foreground);
+
+    @media (min-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  &__who {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  &__name {
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  &__status {
+    font-size: 11px;
+  }
+
+  &__cancel {
+    color: var(--muted-foreground);
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--coral);
+    }
+  }
+
+  &__date-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 16px 20px 0;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(255, 92, 53, 0.06);
+    border: 1px dashed rgba(255, 92, 53, 0.3);
+  }
+
+  &__date-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+
+    a {
+      color: var(--orange);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
+  &__accent {
+    color: var(--orange);
+  }
+
+  &__messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__bubble {
+    max-width: 72%;
+    align-self: flex-start;
+    padding: 10px 14px;
+    border-radius: 16px 16px 16px 4px;
+    background: var(--card);
+    border: 1px solid var(--border);
+
+    p {
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    &--mine {
+      align-self: flex-end;
+      border-radius: 16px 16px 4px 16px;
+      background: var(--gradient-brand);
+      border: none;
+      color: #fff;
+    }
+  }
+
+  &__time {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    opacity: 0.6;
+  }
+
+  &__composer {
+    display: flex;
+    gap: 10px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+
+    input {
+      flex: 1;
+      border-radius: 9999px;
+      padding: 12px 18px;
+      outline: none;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--foreground);
+
+      &:focus {
+        border-color: var(--orange);
+      }
+    }
+  }
+
+  &__send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gradient-brand);
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(255, 92, 53, 0.35);
+  }
+}
+
+
+// ── Faixa "quem você deu match" ──
+.matches__people {
+  display: flex;
+  gap: 6px;
+  padding: 0 8px 14px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.matches__person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  width: 68px;
+  padding: 4px 0;
+
+  &--muted {
+    opacity: 0.55;
+  }
+}
+
+.matches__person-ring {
+  display: block;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+
+  img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--card);
+    display: block;
+  }
+}
+
+.matches__person-name {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.matches__person-pct {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--orange);
+}
+
+.matches__section-label {
+  padding: 12px 12px 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+// ── Modal "por que vocês deram match" ──
+.why-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(12px);
+}
+
+.why {
+  width: 100%;
+  max-width: 24rem;
+  border-radius: 24px;
+  padding: 28px 24px 24px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid rgba(255, 92, 53, 0.3);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+  animation: why-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+
+  &__pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  &__me {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: var(--gradient-brand);
+    color: #fff;
+    font-size: 19px;
+    font-weight: 800;
+    box-shadow: 0 0 22px rgba(255, 92, 53, 0.4);
+  }
+
+  &__heart {
+    font-size: 26px;
+    animation: why-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__them {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--orange);
+    box-shadow: 0 0 22px rgba(255, 92, 53, 0.4);
+  }
+
+  &__title {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  &__reason {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 6px;
+  }
+
+  // ── Prato em comum ──
+  &__dish {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 16px;
+    text-align: left;
+    background: rgba(255, 92, 53, 0.07);
+    border: 1px dashed rgba(255, 92, 53, 0.4);
+
+    img {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    &--simple {
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  &__dish-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__dish-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--orange);
+  }
+
+  &__dish-name {
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+
+  &__dish-place {
+    font-size: 11.5px;
+    margin-top: 1px;
+  }
+
+  &__dish-price {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--orange);
+    flex-shrink: 0;
+  }
+
+  // ── Ações ──
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  &__primary {
+    display: block;
+    width: 100%;
+    border-radius: 14px;
+    padding: 13px 0;
+    background: var(--gradient-brand);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 0 24px rgba(255, 92, 53, 0.35);
+    transition: transform 0.15s;
+
+    &:hover { transform: scale(1.02); }
+  }
+
+  &__secondary {
+    width: 100%;
+    border-radius: 14px;
+    padding: 11px 0;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted-foreground);
+  }
+}
+
+@keyframes why-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes why-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}

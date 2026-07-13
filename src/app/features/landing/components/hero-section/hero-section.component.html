@@ -1,0 +1,131 @@
+<section class="hero">
+  <!-- Carrossel de fundo em tela cheia -->
+  <div class="hero__bg">
+    @for (slide of slides; track slide.dish) {
+      @if ($index === slideIndex()) {
+        <div class="hero__bg-slide">
+          <img [src]="slide.image" [alt]="slide.dish" />
+          <div class="hero__bg-fade hero__bg-fade--side"></div>
+          <div class="hero__bg-fade hero__bg-fade--bottom"></div>
+        </div>
+      }
+    }
+  </div>
+
+  <div class="hero__content">
+    <!-- Coluna esquerda: mensagem principal -->
+    <div class="hero__copy">
+      <div class="hero__badge">
+        <lucide-icon [img]="icons.Flame" [size]="12" class="hero__badge-icon" />
+        <span>NOVO JEITO DE SE CONECTAR</span>
+      </div>
+
+      <h1 class="hero__title">
+        Deu fome? <span class="hero__title-accent">Deu match.</span>
+      </h1>
+
+      <!-- Marca em destaque logo após a frase de impacto -->
+      <div class="hero__brandword" aria-hidden="true">Junt<span>ô</span></div>
+
+      <p class="hero__subtitle">
+        Encontre seu prato e sua próxima companhia. Swipe em pratos irresistíveis de restaurantes
+        locais, conecte-se com quem quer saborear o mesmo e marque um encontro — às cegas ou não.
+      </p>
+
+      <div class="hero__cta">
+        <app-orange-button size="lg" (pressed)="signUpRequested.emit()">
+          Criar minha conta <lucide-icon [img]="icons.ArrowRight" [size]="16" />
+        </app-orange-button>
+        <span class="text-muted hero__cta-note">Grátis · Sem cartão de crédito</span>
+      </div>
+
+      <div class="hero__stats">
+        @for (stat of stats; track stat.label) {
+          <div>
+            <div class="hero__stat-number">{{ stat.n }}</div>
+            <div class="hero__stat-label text-muted">{{ stat.label }}</div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Coluna direita: card de swipe arrastável -->
+    <div class="hero__deck-wrap">
+      <div class="hero__deck">
+        <div class="hero__ghost hero__ghost--back"></div>
+        <div class="hero__ghost hero__ghost--front"></div>
+
+        @for (slide of slides; track slide.dish) {
+          @if ($index === slideIndex()) {
+            <div
+              class="hero__card"
+              [class.hero__card--dragging]="isDragging()"
+              [style.transform]="dragTransform()"
+              (pointerdown)="onDragStart($event)"
+              (pointermove)="onDragMove($event)"
+              (pointerup)="onDragEnd()"
+              (pointercancel)="onDragEnd()"
+            >
+              <img [src]="slide.image" [alt]="slide.dish" draggable="false" />
+              <div class="hero__card-fade"></div>
+
+              <!-- Carimbo acompanha o lado do arrasto -->
+              @if (dragIntent() === 'pass') {
+                <div class="hero__card-like hero__card-like--pass">PASSAR</div>
+              } @else {
+                <div class="hero__card-like" [class.hero__card-like--armed]="dragIntent() === 'like'">
+                  CURTIR
+                </div>
+              }
+
+              <div class="hero__drag-hint">← arraste →</div>
+
+              <div class="hero__card-info">
+                <div class="hero__card-top">
+                  <span class="hero__card-match">{{ slide.match }}% match</span>
+                  <div class="hero__card-actions">
+                    <button type="button" class="hero__mini-btn hero__mini-btn--glass" (click)="next()" aria-label="Passar">
+                      <lucide-icon [img]="icons.X" [size]="16" color="white" />
+                    </button>
+                    <button type="button" class="hero__mini-btn hero__mini-btn--orange" (click)="next()" aria-label="Curtir">
+                      <lucide-icon [img]="icons.Heart" [size]="16" color="white" />
+                    </button>
+                  </div>
+                </div>
+                <div class="hero__card-dish">{{ slide.dish }}</div>
+                <div class="hero__card-place">
+                  <lucide-icon [img]="icons.MapPin" [size]="11" class="hero__pin" />
+                  <span>{{ slide.restaurant }}</span>
+                </div>
+              </div>
+            </div>
+          }
+        }
+
+        <button type="button" class="hero__arrow hero__arrow--prev" (click)="prev()" aria-label="Anterior">
+          <lucide-icon [img]="icons.ChevronLeft" [size]="15" color="white" />
+        </button>
+        <button type="button" class="hero__arrow hero__arrow--next" (click)="next()" aria-label="Próximo">
+          <lucide-icon [img]="icons.ChevronRight" [size]="15" color="white" />
+        </button>
+
+        <div class="hero__dots">
+          @for (slide of slides; track $index) {
+            <button
+              type="button"
+              class="hero__dot"
+              [class.hero__dot--active]="$index === slideIndex()"
+              (click)="goTo($index)"
+              [attr.aria-label]="'Ir para slide ' + ($index + 1)"
+            ></button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indicador de scroll -->
+  <div class="hero__scroll-cue">
+    <div class="hero__mouse"><div class="hero__wheel"></div></div>
+  </div>
+</section>

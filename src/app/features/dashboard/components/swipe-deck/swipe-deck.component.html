@@ -1,0 +1,93 @@
+@if (finished()) {
+  <div class="deck deck--empty">
+    <app-empty-state
+      art="assets/art/empty-deck.svg"
+      title="Você viu todos os pratos de hoje"
+      description="Volte amanhã para novas sugestões do Chef AI — ou revise os pratos de novo."
+    >
+      <button type="button" class="deck__restart" (click)="restart()">Rever pratos</button>
+    </app-empty-state>
+  </div>
+} @else {
+  <div class="deck">
+    <div class="deck__stage">
+      <div class="deck__ghost"></div>
+
+      <div
+        class="deck__card"
+        [class.deck__card--like]="swipeDirection() === 'like'"
+        [class.deck__card--pass]="swipeDirection() === 'pass'"
+        [class.deck__card--dragging]="isDragging()"
+        [style.transform]="dragTransform()"
+        (pointerdown)="onDragStart($event)"
+        (pointermove)="onDragMove($event)"
+        (pointerup)="onDragEnd()"
+        (pointercancel)="onDragEnd()"
+      >
+        <img [src]="currentCard().image" [alt]="currentCard().dish" />
+        <div class="deck__card-fade"></div>
+
+        @if (swipeDirection() === 'like' || dragIntent() === 'like') {
+          <div class="deck__stamp deck__stamp--like">CURTIR</div>
+        }
+        @if (swipeDirection() === 'pass' || dragIntent() === 'pass') {
+          <div class="deck__stamp deck__stamp--pass">PASSAR</div>
+        }
+
+        <span class="deck__match">{{ currentCard().match }}% match</span>
+
+        <div class="deck__info">
+          <div class="deck__tags">
+            @for (tag of currentCard().tags; track tag) {
+              <span class="deck__tag">{{ tag }}</span>
+            }
+          </div>
+
+          <h2 class="deck__dish">{{ currentCard().dish }}</h2>
+
+          <!-- Toque no restaurante para abrir o perfil e marcar o date -->
+          <button
+            type="button"
+            class="deck__restaurant"
+            (click)="openRestaurant(currentCard().restaurantId)"
+          >
+            <lucide-icon [img]="icons.MapPin" [size]="12" class="deck__pin" />
+            <span>{{ currentCard().restaurant }} · {{ currentCard().neighborhood }}</span>
+            <lucide-icon [img]="icons.ChevronRight" [size]="14" class="deck__pin" />
+          </button>
+
+          <div class="deck__meta">
+            <span class="deck__price">{{ currentCard().price }}</span>
+            <span class="deck__rating">
+              <lucide-icon [img]="icons.Star" [size]="12" class="deck__star" />
+              {{ currentCard().rating }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="deck-actions">
+    <button type="button" class="deck-actions__btn deck-actions__btn--pass" (click)="swipe('pass')" aria-label="Passar">
+      <lucide-icon [img]="icons.X" [size]="24" />
+    </button>
+    <button type="button" class="deck-actions__btn deck-actions__btn--like" (click)="swipe('like')" aria-label="Curtir">
+      <lucide-icon [img]="icons.Heart" [size]="28" color="white" />
+    </button>
+    <button
+      type="button"
+      class="deck-actions__btn deck-actions__btn--save"
+      [class.deck-actions__btn--saved]="isCurrentSaved()"
+      (click)="toggleSave()"
+      [attr.aria-label]="isCurrentSaved() ? 'Remover dos salvos' : 'Salvar'"
+    >
+      <lucide-icon [img]="icons.Bookmark" [size]="22" />
+    </button>
+
+    <!-- Toast breve de confirmação -->
+    @if (saveFeedback(); as feedback) {
+      <div class="deck-actions__toast">{{ feedback }}</div>
+    }
+  </div>
+}

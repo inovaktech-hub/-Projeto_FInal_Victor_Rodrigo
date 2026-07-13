@@ -1,0 +1,65 @@
+<main class="saved">
+  <header class="saved__head">
+    <h1>
+      Salvos
+      @if (saved().length > 0) {
+        <span class="saved__count">{{ saved().length }}</span>
+      }
+    </h1>
+    <p class="text-muted">Pratos que você guardou no swipe para não esquecer.</p>
+  </header>
+
+  @if (saved().length === 0) {
+    <div class="saved__empty">
+      <app-empty-state
+        art="assets/art/empty-deck.svg"
+        title="Nada salvo por enquanto"
+        description="No Descobrir, toque no ícone de bookmark para guardar um prato aqui."
+      >
+        <a routerLink="/app/descobrir" class="saved__cta">Ir para o Descobrir</a>
+      </app-empty-state>
+    </div>
+  } @else {
+    <div class="saved__grid">
+      @for (item of saved(); track item.card.id) {
+        <article class="saved-card">
+          <a [routerLink]="['/app/restaurante', item.card.restaurantId]" class="saved-card__media">
+            <img [src]="item.card.image" [alt]="item.card.dish" loading="lazy" />
+            <span class="saved-card__match">{{ item.card.match }}% match</span>
+          </a>
+
+          <div class="saved-card__body">
+            <h2 class="saved-card__dish">{{ item.card.dish }}</h2>
+            <div class="saved-card__line text-muted">
+              <lucide-icon [img]="icons.MapPin" [size]="12" class="saved-card__accent" />
+              <span>{{ item.card.restaurant }} · {{ item.card.neighborhood }}</span>
+            </div>
+            <div class="saved-card__meta">
+              <span class="saved-card__price">{{ item.card.price }}</span>
+              <span class="saved-card__rating text-muted">
+                <lucide-icon [img]="icons.Star" [size]="11" class="saved-card__accent" />
+                {{ item.card.rating }}
+              </span>
+              <span class="saved-card__date text-muted">salvo em {{ item.savedAt }}</span>
+            </div>
+
+            <div class="saved-card__actions">
+              <a [routerLink]="['/app/restaurante', item.card.restaurantId]" class="saved-card__open">
+                Abrir restaurante
+                <lucide-icon [img]="icons.ChevronRight" [size]="13" />
+              </a>
+              <button
+                type="button"
+                class="saved-card__remove"
+                (click)="remove(item.card.id)"
+                [attr.aria-label]="'Remover ' + item.card.dish + ' dos salvos'"
+              >
+                <lucide-icon [img]="icons.Trash2" [size]="14" />
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</main>

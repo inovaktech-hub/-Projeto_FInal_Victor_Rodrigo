@@ -1,0 +1,55 @@
+<section id="pratos" class="carousel">
+  <div class="carousel__inner">
+    <div class="carousel__head">
+      <app-section-heading label="Na mesa hoje" title="Pratos dos nossos parceiros" />
+      <div class="carousel__arrows">
+        <button type="button" class="carousel__arrow" (click)="prev()" aria-label="Prato anterior">
+          <lucide-icon [img]="icons.ChevronLeft" [size]="16" />
+        </button>
+        <button type="button" class="carousel__arrow" (click)="next()" aria-label="Próximo prato">
+          <lucide-icon [img]="icons.ChevronRight" [size]="16" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Esteira: pausa o autoplay quando o mouse entra -->
+    <div class="carousel__viewport" (mouseenter)="stopAutoplay()" (mouseleave)="startAutoplay()">
+      <div class="carousel__track" [style.transform]="trackTransform()">
+        @for (dish of dishes; track dish.name) {
+          <article class="carousel__card" (click)="openRestaurant(dish.restaurantId)">
+            <div class="carousel__image">
+              <img [src]="dish.image" [alt]="dish.name" loading="lazy" />
+              <span class="carousel__match">{{ dish.match }}% match</span>
+            </div>
+            <div class="carousel__body">
+              <h3 class="carousel__dish">{{ dish.name }}</h3>
+              <div class="carousel__place">
+                <lucide-icon [img]="icons.MapPin" [size]="12" class="carousel__pin" />
+                <span class="text-muted">{{ dish.restaurantName }} · {{ dish.neighborhood }}</span>
+              </div>
+              <div class="carousel__footer">
+                <span class="carousel__price">{{ dish.price }}</span>
+                <span class="carousel__rating text-muted">
+                  <lucide-icon [img]="icons.Star" [size]="12" class="carousel__star" />
+                  {{ dish.rating }}
+                </span>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+
+    <div class="carousel__dots">
+      @for (dish of dishes; track $index) {
+        <button
+          type="button"
+          class="carousel__dot"
+          [class.carousel__dot--active]="$index === position()"
+          (click)="position.set($index)"
+          [attr.aria-label]="'Ir para o prato ' + ($index + 1)"
+        ></button>
+      }
+    </div>
+  </div>
+</section>

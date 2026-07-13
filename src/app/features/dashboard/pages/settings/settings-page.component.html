@@ -1,0 +1,84 @@
+<main class="settings">
+  <header class="settings__head">
+    <h1>Configurações</h1>
+    <p class="text-muted">Ajuste a aparência do app e os dados da sua conta.</p>
+  </header>
+
+  <!-- ── Aparência: escuro / claro ── -->
+  <section class="settings__card">
+    <h2 class="settings__card-title">Aparência</h2>
+    <p class="settings__card-desc text-muted">Escolha como o Juntô se apresenta na sua tela.</p>
+
+    <div class="settings__themes">
+      <button
+        type="button"
+        class="theme-option"
+        [class.theme-option--active]="theme() === 'dark'"
+        (click)="setTheme('dark')"
+      >
+        <div class="theme-option__preview theme-option__preview--dark">
+          <span class="theme-option__bar"></span>
+          <span class="theme-option__bar theme-option__bar--short"></span>
+        </div>
+        <div class="theme-option__label">
+          <lucide-icon [img]="icons.Moon" [size]="15" />
+          <span>Modo escuro</span>
+        </div>
+      </button>
+
+      <button
+        type="button"
+        class="theme-option"
+        [class.theme-option--active]="theme() === 'light'"
+        (click)="setTheme('light')"
+      >
+        <div class="theme-option__preview theme-option__preview--light">
+          <span class="theme-option__bar"></span>
+          <span class="theme-option__bar theme-option__bar--short"></span>
+        </div>
+        <div class="theme-option__label">
+          <lucide-icon [img]="icons.Sun" [size]="15" />
+          <span>Modo claro</span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ── Conta ── -->
+  <section class="settings__card">
+    <h2 class="settings__card-title">Conta</h2>
+
+    @if (user(); as me) {
+      <div class="settings__account">
+        <div class="settings__initials">{{ me.initials }}</div>
+        <div>
+          <div class="settings__name">{{ me.name }}</div>
+          <div class="settings__email text-muted">{{ me.email }}</div>
+        </div>
+      </div>
+    }
+
+    <button type="button" class="settings__logout" (click)="logout()">
+      <lucide-icon [img]="icons.LogOut" [size]="15" />
+      Sair da conta
+    </button>
+  </section>
+
+  <!-- ── Privacidade / LGPD ── -->
+  <section class="settings__card">
+    <div class="settings__card-head">
+      <lucide-icon [img]="icons.ShieldCheck" [size]="16" class="settings__accent" />
+      <h2 class="settings__card-title">Privacidade e dados</h2>
+    </div>
+    <p class="settings__card-desc text-muted">
+      Você autorizou o tratamento dos seus dados para gerar matches gastronômicos, conforme a Lei
+      nº 13.709/2018 (LGPD). Pode revogar esse consentimento, exportar ou excluir seus dados quando
+      quiser.
+    </p>
+    <div class="settings__links">
+      <a href="#">Ver política de privacidade</a>
+      <a href="#">Exportar meus dados</a>
+      <a href="#" class="settings__danger">Revogar consentimento e excluir conta</a>
+    </div>
+  </section>
+</main>

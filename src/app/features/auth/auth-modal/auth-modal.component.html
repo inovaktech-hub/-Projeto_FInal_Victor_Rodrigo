@@ -1,0 +1,131 @@
+<div class="modal-backdrop" (click)="onBackdropClick($event)">
+  <div class="modal" role="dialog" aria-modal="true" [attr.aria-label]="isSignUp() ? 'Criar conta' : 'Entrar'">
+    <!-- Cabeçalho -->
+    <div class="modal__header">
+      <div class="modal__header-row">
+        <app-brand-logo size="sm" />
+        <button type="button" class="modal__close" (click)="closed.emit()" aria-label="Fechar">
+          <lucide-icon [img]="icons.X" [size]="14" />
+        </button>
+      </div>
+
+      <!-- Abas Entrar / Cadastrar-se -->
+      <div class="modal__tabs" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          class="modal__tab"
+          [class.modal__tab--active]="!isSignUp()"
+          [attr.aria-selected]="!isSignUp()"
+          (click)="switchMode('login')"
+        >
+          Entrar
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="modal__tab"
+          [class.modal__tab--active]="isSignUp()"
+          [attr.aria-selected]="isSignUp()"
+          (click)="switchMode('signup')"
+        >
+          Cadastrar-se
+        </button>
+      </div>
+
+      <h2 class="modal__title">
+        {{ isSignUp() ? 'Crie sua conta no Juntô' : 'Bem-vindo de volta' }}
+      </h2>
+      <p class="modal__subtitle text-muted">
+        {{ isSignUp()
+          ? 'Leva menos de um minuto. Depois é só escolher o prato.'
+          : 'Entre e encontre seu próximo match gastronômico.' }}
+      </p>
+    </div>
+
+    <!-- Formulário -->
+    <form class="modal__form" [formGroup]="form" (ngSubmit)="submit()">
+      @if (isSignUp()) {
+        <div class="modal__field">
+          <label for="name">Nome completo</label>
+          <input id="name" type="text" formControlName="name" placeholder="Como quer ser chamado?" autocomplete="name" />
+        </div>
+      }
+
+      <div class="modal__field">
+        <label for="identifier">CPF ou E-mail</label>
+        <input
+          id="identifier"
+          type="text"
+          formControlName="identifier"
+          placeholder="000.000.000-00 ou email@exemplo.com"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="modal__field">
+        <label for="password">Senha</label>
+        <div class="modal__password-wrap">
+          <input
+            id="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            formControlName="password"
+            [placeholder]="isSignUp() ? 'Mínimo de 6 caracteres' : 'Digite sua senha'"
+            [attr.autocomplete]="isSignUp() ? 'new-password' : 'current-password'"
+          />
+          <button
+            type="button"
+            class="modal__toggle-pw text-muted"
+            (click)="togglePassword()"
+            [attr.aria-label]="showPassword() ? 'Ocultar senha' : 'Mostrar senha'"
+          >
+            <lucide-icon [img]="showPassword() ? icons.EyeOff : icons.Eye" [size]="16" />
+          </button>
+        </div>
+      </div>
+
+      @if (!isSignUp()) {
+        <div class="modal__row">
+          <label class="modal__check-label">
+            <app-juntoo-checkbox
+              [checked]="form.controls.remember.value"
+              (checkedChange)="setRemember($event)"
+            />
+            <span class="text-muted">Lembrar de mim</span>
+          </label>
+          <a href="#" class="modal__forgot">Esqueci minha senha</a>
+        </div>
+      }
+
+      <!-- ── Consentimento LGPD: obrigatório em ambos os fluxos ── -->
+      <label class="modal__consent">
+        <app-juntoo-checkbox [checked]="lgpdAccepted" (checkedChange)="setLgpd($event)" />
+        <span class="modal__consent-text text-muted">
+          Li e concordo com os <a href="#">Termos de Uso</a> e com a
+          <a href="#">Política de Privacidade</a>. Autorizo o Juntô a tratar meus dados pessoais
+          para criar meus matches gastronômicos, conforme a
+          <strong>Lei nº 13.709/2018 (LGPD)</strong>. Posso revogar este consentimento a qualquer
+          momento nas configurações.
+        </span>
+      </label>
+
+      @if (!lgpdAccepted) {
+        <p class="modal__hint text-muted">Aceite os termos para continuar.</p>
+      }
+
+      <button type="submit" class="modal__submit" [class.modal__submit--enabled]="form.valid" [disabled]="form.invalid">
+        {{ isSignUp() ? 'Criar conta' : 'Entrar' }}
+      </button>
+
+      <p class="modal__switch text-muted">
+        @if (isSignUp()) {
+          Já tem conta?
+          <button type="button" class="modal__switch-link" (click)="switchMode('login')">ENTRAR</button>
+        } @else {
+          Ainda não tem conta?
+          <button type="button" class="modal__switch-link" (click)="switchMode('signup')">CADASTRAR-SE</button>
+        }
+      </p>
+    </form>
+  </div>
+</div>
